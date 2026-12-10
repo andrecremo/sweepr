@@ -1,6 +1,9 @@
 <div align="center">
 
-# sweepr
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/logo_dark.png">
+  <img alt="sweepr" src="docs/logo_light.png" width="340">
+</picture>
 
 **A lightweight, rule-driven Windows maintenance toolkit, built in Rust.**
 
@@ -28,6 +31,15 @@ No installation, no dependencies — a single self-contained executable.
 > ⚠️ The binary is **not digitally signed**, so Windows SmartScreen may warn you
 > on first run. Click **More info → Run anyway**. Each release ships a `SHA256SUMS.txt`
 > so you can verify the download's integrity.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshot-light.png" alt="sweepr — light theme" width="49%">
+  &nbsp;
+  <img src="docs/screenshot-dark.png" alt="sweepr — dark theme" width="49%">
+</p>
+<p align="center"><em>One-Click Maintenance (light) &nbsp;·&nbsp; Disk Cleanup (dark)</em></p>
 
 ## Features
 
