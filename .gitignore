@@ -7,6 +7,3 @@
 # Build/debug leftovers
 **/*.rs.bk
 *.pdb
-
-# Cargo.lock: ignored for this workspace (uncomment to pin for reproducible builds)
-Cargo.lock
