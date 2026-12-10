@@ -1,0 +1,18 @@
+[workspace]
+members = ["crates/sweepr-core", "crates/sweepr-cli", "crates/sweepr-gui"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+globset = "0.4"
+walkdir = "2"
+thiserror = "1"
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+trash = "5"

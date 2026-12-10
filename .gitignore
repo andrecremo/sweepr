@@ -1,0 +1,12 @@
+# Rust build output
+/target
+
+# Release packaging artifacts (published via GitHub Releases, not committed)
+/dist
+
+# Build/debug leftovers
+**/*.rs.bk
+*.pdb
+
+# Cargo.lock: ignored for this workspace (uncomment to pin for reproducible builds)
+Cargo.lock

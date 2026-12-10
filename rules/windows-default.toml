@@ -1,0 +1,86 @@
+# sweepr — default Windows cleanup rule pack.
+# Authored independently. Edit freely; add your own [[category]] blocks.
+# `roots` support {PLACEHOLDER} tokens resolved from environment variables,
+# plus {SYS_TEMP} (=%WINDIR%\Temp) and {USER_TEMP} (=%TEMP%).
+# `include`  = filename globs (case-insensitive).
+# `exclude`  / global_exclude = PATH globs, forward-slash, `*` crosses folders.
+
+name = "Windows Default Cleanup"
+version = 1
+
+# Never touch these, no matter what a category matches. Safety first.
+global_exclude = [
+    "*/system volume information/*",
+    "*/$recycle.bin/*",
+    "*/windows/system32/catroot2/*",
+    "*/windows/security/*",
+    "*/program files/common files/*",
+    "*/*quarantine*/*",
+    "*/virusdefs/*",
+]
+
+[[category]]
+id = "user_temp"
+label = "User temporary files"
+enabled = true
+recursive = true
+roots = ["{USER_TEMP}"]
+include = ["*.tmp", "*.temp", "*.~*", "~*.*", "*.dmp", "*.chk", "*.gid", "*.old", "*.bak", "*.log", "*.err"]
+
+[[category]]
+id = "system_temp"
+label = "System temporary files"
+enabled = true
+recursive = true
+roots = ["{SYS_TEMP}"]
+include = ["*.tmp", "*.temp", "*.~*", "*.dmp", "*.chk", "*.log"]
+
+[[category]]
+id = "crash_dumps"
+label = "Crash dumps & minidumps"
+enabled = true
+recursive = true
+roots = ["{LOCALAPPDATA}/CrashDumps", "{WINDIR}/Minidump"]
+include = ["*.dmp", "*.mdmp"]
+
+[[category]]
+id = "thumbnail_cache"
+label = "Explorer thumbnail/icon cache"
+enabled = true
+recursive = false
+roots = ["{LOCALAPPDATA}/Microsoft/Windows/Explorer"]
+include = ["thumbcache_*.db", "iconcache_*.db"]
+
+[[category]]
+id = "chrome_cache"
+label = "Google Chrome cache"
+enabled = true
+recursive = true
+roots = ["{LOCALAPPDATA}/Google/Chrome/User Data/Default/Cache"]
+include = ["*"]
+
+[[category]]
+id = "edge_cache"
+label = "Microsoft Edge cache"
+enabled = true
+recursive = true
+roots = ["{LOCALAPPDATA}/Microsoft/Edge/User Data/Default/Cache"]
+include = ["*"]
+
+[[category]]
+id = "firefox_cache"
+label = "Mozilla Firefox cache"
+enabled = true
+recursive = true
+roots = ["{LOCALAPPDATA}/Mozilla/Firefox/Profiles"]
+include = ["*"]
+exclude = ["*/firefox/profiles/*/storage/*", "*/firefox/profiles/*/*.sqlite"]
+
+# Disabled by default — Windows rebuilds prefetch and it can slow next boot.
+[[category]]
+id = "prefetch"
+label = "Windows prefetch (advanced)"
+enabled = false
+recursive = false
+roots = ["{WINDIR}/Prefetch"]
+include = ["*.pf"]

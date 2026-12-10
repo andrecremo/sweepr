@@ -1,0 +1,15 @@
+[package]
+name = "sweepr-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "sweepr"
+path = "src/main.rs"
+
+[dependencies]
+sweepr-core = { path = "../sweepr-core" }
+clap.workspace = true
+trash.workspace = true
+anyhow.workspace = true
